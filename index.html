@@ -801,60 +801,143 @@
     }
 
     /* About Section */
-    .about {
+    /* ROI Calculator */
+    .roi-calculator {
       padding: var(--space-3xl) 0;
     }
 
-    .about-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.5fr;
-      gap: var(--space-2xl);
-      align-items: center;
+    .roi-calculator h2 {
+      text-align: center;
+      margin-bottom: var(--space-sm);
     }
 
-    .about-photo {
-      position: relative;
-    }
-
-    .about-photo-placeholder {
-      width: 100%;
-      aspect-ratio: 4/5;
-      background: var(--color-bg-alt);
-      border-radius: 16px;
-      border: 1px solid var(--color-border);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--color-text-tertiary);
-      font-size: 14px;
-    }
-
-    .about h2 {
-      margin-bottom: var(--space-lg);
-    }
-
-    .about-text {
-      font-size: 1.1rem;
+    .roi-calculator-subtitle {
+      text-align: center;
       color: var(--color-text-secondary);
-      margin-bottom: var(--space-lg);
+      font-size: 1.1rem;
+      margin-bottom: var(--space-2xl);
     }
 
-    .about-credentials {
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-sm);
+    .calculator-card {
+      background: white;
+      border: 1px solid var(--color-border);
+      border-radius: 16px;
+      padding: var(--space-xl);
+      max-width: 900px;
+      margin: 0 auto;
     }
 
-    .credential {
+    .calc-inputs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xl);
+      margin-bottom: var(--space-xl);
+    }
+
+    .calc-field {
+      padding-bottom: var(--space-sm);
+    }
+
+    .calc-field-header {
       display: flex;
-      align-items: center;
-      gap: var(--space-md);
-      font-size: 15px;
+      justify-content: space-between;
+      align-items: baseline;
+      margin-bottom: 12px;
+    }
+
+    .calc-field-header label {
+      font-size: 14px;
+      font-weight: 500;
       color: var(--color-text);
     }
 
-    .credential svg {
+    .calc-field-value {
+      font-family: var(--font-serif);
+      font-size: 1.3rem;
       color: var(--color-accent);
+      font-weight: 600;
+    }
+
+    .calc-field input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 6px;
+      border-radius: 3px;
+      background: var(--color-border);
+      outline: none;
+      cursor: pointer;
+    }
+
+    .calc-field input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--color-accent);
+      cursor: pointer;
+      border: 3px solid white;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+      transition: transform 0.15s;
+    }
+
+    .calc-field input[type="range"]::-webkit-slider-thumb:hover {
+      transform: scale(1.15);
+    }
+
+    .calc-field input[type="range"]::-moz-range-thumb {
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--color-accent);
+      cursor: pointer;
+      border: 3px solid white;
+      box-shadow: 0 1px 4px rgba(0,0,0,0.2);
+    }
+
+    .calc-divider {
+      height: 1px;
+      background: var(--color-border);
+      margin-bottom: var(--space-xl);
+    }
+
+    .calc-results {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: var(--space-lg);
+      text-align: center;
+    }
+
+    .calc-result-item {
+      padding: var(--space-lg);
+      background: var(--color-accent-light);
+      border-radius: 12px;
+    }
+
+    .calc-result-value {
+      font-family: var(--font-serif);
+      font-size: 2.2rem;
+      color: var(--color-accent);
+      line-height: 1.1;
+      margin-bottom: var(--space-xs);
+    }
+
+    .calc-result-label {
+      font-size: 13px;
+      color: var(--color-text-secondary);
+      line-height: 1.4;
+    }
+
+    .calc-cta {
+      text-align: center;
+      margin-top: var(--space-xl);
+    }
+
+    .calc-cta-text {
+      font-size: 14px;
+      color: var(--color-text-tertiary);
+      margin-top: var(--space-sm);
     }
 
     /* FAQ Section */
@@ -986,16 +1069,17 @@
         grid-template-columns: 1fr;
       }
 
-      .audience-grid,
-      .about-grid {
+      .audience-grid {
         grid-template-columns: 1fr;
         gap: var(--space-xl);
       }
 
-      .about-photo {
-        order: -1;
-        max-width: 300px;
-        margin: 0 auto;
+      .calc-inputs {
+        grid-template-columns: 1fr;
+      }
+
+      .calc-results {
+        grid-template-columns: 1fr;
       }
 
       .proof-bar-inner {
@@ -1376,37 +1460,66 @@
     </div>
   </section>
 
-  <!-- About Section -->
-  <section class="about">
+  <!-- ROI Calculator -->
+  <section class="roi-calculator" id="calculator">
     <div class="container">
-      <div class="about-grid">
-        <div class="about-photo">
-          <div class="about-photo-placeholder">Photo</div>
-        </div>
-        <div class="about-content">
-          <h2>Built by someone who understands your business</h2>
-          <p class="about-text">I spent years in enterprise B2B sales, working with companies deploying technology to non-technical teams. I saw the same pattern everywhere: incredible AI tools exist, but the people who need them most can't find them, can't evaluate them, and can't set them up.</p>
-          <p class="about-text">LaunchPad AI exists to close that gap. We do the research, testing, and implementation so you don't have to.</p>
-          <div class="about-credentials">
-            <div class="credential">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
-              <span>5+ years in enterprise B2B SaaS sales</span>
+      <h2>See what AI could save your team</h2>
+      <p class="roi-calculator-subtitle">Plug in your numbers. Get an instant estimate.</p>
+      <div class="calculator-card">
+        <div class="calc-inputs">
+          <div class="calc-field">
+            <div class="calc-field-header">
+              <label for="team-size">Team size</label>
+              <span class="calc-field-value" id="team-size-val">5 people</span>
             </div>
-            <div class="credential">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
-              <span>Founder, 56 Run Club — community of builders and operators</span>
-            </div>
-            <div class="credential">
-              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
-                <polyline points="20 6 9 17 4 12"></polyline>
-              </svg>
-              <span>Tested 100+ AI tools for professional services</span>
-            </div>
+            <input type="range" id="team-size" min="1" max="50" value="5">
           </div>
+          <div class="calc-field">
+            <div class="calc-field-header">
+              <label for="avg-salary">Avg. monthly salary per person</label>
+              <span class="calc-field-value" id="avg-salary-val">₹80,000</span>
+            </div>
+            <input type="range" id="avg-salary" min="20000" max="300000" step="5000" value="80000">
+          </div>
+          <div class="calc-field">
+            <div class="calc-field-header">
+              <label for="hours-manual">Hours on repetitive tasks / person / week</label>
+              <span class="calc-field-value" id="hours-manual-val">10 hrs</span>
+            </div>
+            <input type="range" id="hours-manual" min="2" max="25" value="10">
+          </div>
+          <div class="calc-field">
+            <div class="calc-field-header">
+              <label for="automation-pct">AI automation potential</label>
+              <span class="calc-field-value" id="automation-pct-val">50%</span>
+            </div>
+            <input type="range" id="automation-pct" min="20" max="80" value="50" step="5">
+          </div>
+        </div>
+        <div class="calc-divider"></div>
+        <div class="calc-results">
+          <div class="calc-result-item">
+            <div class="calc-result-value" id="result-hours">25 hrs</div>
+            <div class="calc-result-label">Hours saved per week across your team</div>
+          </div>
+          <div class="calc-result-item">
+            <div class="calc-result-value" id="result-monthly">₹1.9L</div>
+            <div class="calc-result-label">Monthly savings estimate</div>
+          </div>
+          <div class="calc-result-item">
+            <div class="calc-result-value" id="result-annual">₹23L</div>
+            <div class="calc-result-label">Annual savings estimate</div>
+          </div>
+        </div>
+        <div class="calc-cta">
+          <a href="https://calendly.com/contact-arvindsrikanth/30min" target="_blank" class="btn-primary">
+            Get Your Custom AI Roadmap
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+          <p class="calc-cta-text">These are estimates. Our audit gives you the exact numbers.</p>
         </div>
       </div>
     </div>
@@ -1546,6 +1659,41 @@
         nav.style.background = 'rgba(250, 250, 248, 0.9)';
       }
     });
+
+    // ROI Calculator
+    function formatINR(num) {
+      if (num >= 10000000) return '₹' + (num / 10000000).toFixed(1) + 'Cr';
+      if (num >= 100000) return '₹' + (num / 100000).toFixed(1) + 'L';
+      return '₹' + num.toLocaleString('en-IN');
+    }
+
+    function updateCalculator() {
+      const teamSize = parseInt(document.getElementById('team-size').value);
+      const avgSalary = parseInt(document.getElementById('avg-salary').value);
+      const hoursManual = parseInt(document.getElementById('hours-manual').value);
+      const automationPct = parseInt(document.getElementById('automation-pct').value) / 100;
+
+      // Update slider labels
+      document.getElementById('team-size-val').textContent = teamSize + (teamSize === 1 ? ' person' : ' people');
+      document.getElementById('avg-salary-val').textContent = '₹' + parseInt(avgSalary).toLocaleString('en-IN');
+      document.getElementById('hours-manual-val').textContent = hoursManual + ' hrs';
+      document.getElementById('automation-pct-val').textContent = Math.round(automationPct * 100) + '%';
+
+      // Calculate results
+      const hoursSaved = Math.round(teamSize * hoursManual * automationPct);
+      const hourlyRate = avgSalary / (4 * 40);
+      const monthlySavings = Math.round(hoursSaved * 4 * hourlyRate);
+      const annualSavings = monthlySavings * 12;
+
+      document.getElementById('result-hours').textContent = hoursSaved + ' hrs';
+      document.getElementById('result-monthly').textContent = formatINR(monthlySavings);
+      document.getElementById('result-annual').textContent = formatINR(annualSavings);
+    }
+
+    document.querySelectorAll('#team-size, #avg-salary, #hours-manual, #automation-pct').forEach(el => {
+      el.addEventListener('input', updateCalculator);
+    });
+    updateCalculator();
   </script>
 
 </body>
